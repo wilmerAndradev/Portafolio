@@ -27,11 +27,11 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="min-h-screen relative flex items-center justify-center pt-24 pb-16 overflow-hidden bg-[#030712]"
+      className="min-h-screen relative flex items-center justify-center pt-24 pb-16 overflow-hidden bg-white dark:bg-[#030712] transition-colors duration-300"
     >
       {/* Background Radial Glow */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        <div className="absolute top-0 right-0 w-[50%] h-[60%] glow-radial opacity-70" />
+        <div className="absolute top-0 right-0 w-[50%] h-[60%] glow-radial opacity-40 dark:opacity-70" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -74,7 +74,7 @@ export default function Hero() {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, ease: "easeOut" }}
-                  className="font-space font-extrabold text-[clamp(3.5rem,8vw,6.5rem)] leading-[0.85] text-white tracking-tight"
+                  className="font-space font-extrabold text-[clamp(3.5rem,8vw,6.5rem)] leading-[0.85] text-[#040813] dark:text-white tracking-tight"
                 >
                   DISEÑO.
                 </motion.h1>
@@ -82,7 +82,7 @@ export default function Hero() {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
-                  className="font-space font-extrabold text-[clamp(3.5rem,8vw,6.5rem)] leading-[0.85] text-white tracking-tight"
+                  className="font-space font-extrabold text-[clamp(3.5rem,8vw,6.5rem)] leading-[0.85] text-[#040813] dark:text-white tracking-tight"
                 >
                   DESARROLLO.
                 </motion.h1>
@@ -103,9 +103,9 @@ export default function Hero() {
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
-                className="relative w-full aspect-[4/5] max-w-sm lg:max-w-md rounded-xl overflow-hidden shadow-2xl group"
+                className="relative w-full aspect-[4/5] max-w-sm lg:max-w-md rounded-xl overflow-hidden shadow-xl group border border-[#040813]/10 dark:border-white/10"
                 style={{
-                  boxShadow: "0 0 120px rgba(0, 82, 255, 0.15)",
+                  boxShadow: "0 0 100px rgba(0, 82, 255, 0.08)",
                 }}
               >
                 {/* Fallback visual tecnológico si no hay foto */}
@@ -131,7 +131,7 @@ export default function Hero() {
                   src="/images/wilmer.jpg"
                   alt="Wilmer Andrade - Diseñador Gráfico & Desarrollador Web"
                   fill
-                  className="object-cover object-top opacity-80 transition-transform duration-700 group-hover:scale-105 z-10"
+                  className="object-cover object-top opacity-85 transition-transform duration-700 group-hover:scale-105 z-10"
                   sizes="(max-width: 768px) 100vw, 400px"
                   priority
                   unoptimized
@@ -142,15 +142,15 @@ export default function Hero() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.4 }}
-                  className="absolute bottom-4 left-4 right-4 z-20 glass-panel p-5"
+                  className="absolute bottom-4 left-4 right-4 z-20 glass-panel p-5 bg-white/60 dark:bg-[#030712]/60 border-[#040813]/10 dark:border-white/10"
                 >
-                  <h2 className="font-space font-bold text-lg text-white">
+                  <h2 className="font-space font-bold text-lg text-[#040813] dark:text-white">
                     Wilmer Andrade
                   </h2>
-                  <p className="font-inter text-xs text-white/80 mt-1">
+                  <p className="font-inter text-xs text-[#040813]/85 dark:text-white/80 mt-1">
                     Diseñador Gráfico & Desarrollador Web
                   </p>
-                  <div className="flex items-center gap-1.5 mt-3 text-[10px] font-space tracking-wider text-white/50 uppercase">
+                  <div className="flex items-center gap-1.5 mt-3 text-[10px] font-space tracking-wider text-[#040813]/60 dark:text-white/50 uppercase">
                     <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-ping" />
                     Santiago, Chile · Disponible
                   </div>
@@ -162,7 +162,7 @@ export default function Hero() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 0.7 }}
                 transition={{ duration: 0.5, delay: 0.5 }}
-                className="font-inter text-sm text-white/60 leading-relaxed mt-6 max-w-sm lg:text-right"
+                className="font-inter text-sm text-[#040813]/70 dark:text-white/60 leading-relaxed mt-6 max-w-sm lg:text-right"
               >
                 Convierto ideas en proyectos reales — del concepto al mundo real.
               </motion.p>
@@ -176,14 +176,14 @@ export default function Hero() {
               >
                 <button
                   onClick={handleScrollToWork}
-                  className="glass-panel border-white/20 hover:border-accent hover:shadow-[0_0_20px_rgba(0,82,255,0.25)] hover:bg-accent/5 px-6 py-3 text-sm font-space tracking-wide text-white transition-all duration-300 rounded-xl"
+                  className="glass-panel border-[#040813]/20 dark:border-white/20 hover:border-accent hover:shadow-[0_0_20px_rgba(0,82,255,0.15)] hover:bg-accent/5 px-6 py-3 text-sm font-space tracking-wide text-[#040813] dark:text-white transition-all duration-300 rounded-xl cursor-pointer"
                 >
                   Ver Proyectos →
                 </button>
                 <a
                   href="/cv/Wilmer_Andrade_CV.pdf"
                   download="Wilmer_Andrade_CV.pdf"
-                  className="font-space text-sm text-white hover:text-accent underline underline-offset-8 decoration-accent hover:decoration-accent/60 transition-colors duration-200"
+                  className="font-space text-sm text-[#040813] dark:text-white hover:text-accent dark:hover:text-accent underline underline-offset-8 decoration-accent hover:decoration-accent/60 transition-colors duration-200"
                 >
                   ↓ Descargar Dossier/CV
                 </a>

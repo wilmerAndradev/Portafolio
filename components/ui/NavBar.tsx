@@ -2,12 +2,16 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTheme } from "@/components/ui/ThemeContext";
 
 export default function NavBar() {
   const [scrolled, setScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     const handleScroll = () => {
       if (window.scrollY > 50) {
         setScrolled(true);
@@ -22,6 +26,7 @@ export default function NavBar() {
 
   const navLinks = [
     { name: "Proyectos", href: "#work" },
+    { name: "Servicios", href: "#services" },
     { name: "Stack", href: "#stack" },
     { name: "Proceso", href: "#process" },
     { name: "Sobre mí", href: "#about" },
@@ -41,7 +46,7 @@ export default function NavBar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#030712]/80 backdrop-blur-md border-b border-white/5 py-4"
+          ? "bg-white/80 dark:bg-[#030712]/80 backdrop-blur-md border-b border-[#040813]/5 dark:border-white/5 py-4"
           : "bg-transparent py-6"
       }`}
     >
@@ -50,47 +55,132 @@ export default function NavBar() {
         <a
           href="#hero"
           onClick={(e) => handleLinkClick(e, "#hero")}
-          className="font-space font-bold text-2xl tracking-tight text-white hover:text-accent transition-colors duration-150"
+          className="font-space font-bold text-2xl tracking-tight text-[#040813] dark:text-white hover:text-accent dark:hover:text-accent transition-colors duration-150"
         >
           WA<span className="text-accent">.</span>
         </a>
 
-        {/* Desktop Navigation */}
+        {/* Desktop Navigation & Actions */}
         <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={(e) => handleLinkClick(e, link.href)}
-              className="font-space text-sm tracking-wide text-white/70 hover:text-accent transition-colors duration-150 relative py-1"
+          <div className="flex items-center gap-8">
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={(e) => handleLinkClick(e, link.href)}
+                className="font-space text-sm tracking-wide text-[#040813]/70 dark:text-white/70 hover:text-accent dark:hover:text-accent transition-colors duration-150 relative py-1"
+              >
+                {link.name}
+              </a>
+            ))}
+          </div>
+
+          {/* Theme Toggle Button */}
+          {mounted && (
+            <button
+              onClick={toggleTheme}
+              className="p-2 rounded-lg bg-[#040813]/5 dark:bg-white/5 border border-[#040813]/10 dark:border-white/10 hover:border-accent dark:hover:border-accent transition-all duration-300 group flex items-center justify-center text-[#040813] dark:text-white"
+              aria-label="Alternar tema"
             >
-              {link.name}
-            </a>
-          ))}
+              {theme === "light" ? (
+                // Moon Icon
+                <svg
+                  className="w-4 h-4 group-hover:rotate-[360deg] transition-transform duration-500"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+                  />
+                </svg>
+              ) : (
+                // Sun Icon
+                <svg
+                  className="w-4 h-4 group-hover:rotate-[360deg] transition-transform duration-500"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.364 17.636l-.707.707M18.364 17.636l-.707-.707M6.364 6.364l-.707-.707M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+              )}
+            </button>
+          )}
         </div>
 
-        {/* Mobile Hamburger Button */}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5 focus:outline-none z-50"
-          aria-label="Toggle menu"
-        >
-          <span
-            className={`w-6 h-0.5 bg-white transition-all duration-300 ${
-              isOpen ? "rotate-45 translate-y-[8px]" : ""
-            }`}
-          />
-          <span
-            className={`w-6 h-0.5 bg-white transition-all duration-300 ${
-              isOpen ? "opacity-0" : ""
-            }`}
-          />
-          <span
-            className={`w-6 h-0.5 bg-white transition-all duration-300 ${
-              isOpen ? "-rotate-45 -translate-y-[8px]" : ""
-            }`}
-          />
-        </button>
+        {/* Mobile Action Container */}
+        <div className="flex md:hidden items-center gap-4">
+          {/* Mobile Theme Toggle */}
+          {mounted && (
+            <button
+              onClick={toggleTheme}
+              className="p-2 rounded-lg bg-[#040813]/5 dark:bg-white/5 border border-[#040813]/10 dark:border-white/10 hover:border-accent dark:hover:border-accent transition-all duration-300 group flex items-center justify-center text-[#040813] dark:text-white"
+              aria-label="Alternar tema"
+            >
+              {theme === "light" ? (
+                <svg
+                  className="w-4 h-4 group-hover:rotate-[360deg] transition-transform duration-500"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+                  />
+                </svg>
+              ) : (
+                <svg
+                  className="w-4 h-4 group-hover:rotate-[360deg] transition-transform duration-500"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.364 17.636l-.707.707M18.364 17.636l-.707-.707M6.364 6.364l-.707-.707M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+              )}
+            </button>
+          )}
+
+          {/* Mobile Hamburger Button */}
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="flex flex-col justify-center items-center w-8 h-8 gap-1.5 focus:outline-none z-50 text-[#040813] dark:text-white"
+            aria-label="Toggle menu"
+          >
+            <span
+              className={`w-6 h-0.5 bg-current transition-all duration-300 ${
+                isOpen ? "rotate-45 translate-y-[8px]" : ""
+              }`}
+            />
+            <span
+              className={`w-6 h-0.5 bg-current transition-all duration-300 ${
+                isOpen ? "opacity-0" : ""
+              }`}
+            />
+            <span
+              className={`w-6 h-0.5 bg-current transition-all duration-300 ${
+                isOpen ? "-rotate-45 -translate-y-[8px]" : ""
+              }`}
+            />
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
@@ -101,7 +191,7 @@ export default function NavBar() {
             animate={{ opacity: 1, height: "100vh" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="fixed inset-0 bg-[#030712] z-40 flex flex-col justify-center items-center md:hidden"
+            className="fixed inset-0 bg-white dark:bg-[#030712] z-40 flex flex-col justify-center items-center md:hidden"
           >
             <div className="flex flex-col items-center gap-8">
               {navLinks.map((link, idx) => (
@@ -113,7 +203,7 @@ export default function NavBar() {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleLinkClick(e, link.href)}
-                  className="font-space text-3xl font-bold tracking-wide text-white hover:text-accent transition-colors duration-150"
+                  className="font-space text-3xl font-bold tracking-wide text-[#040813] dark:text-white hover:text-accent dark:hover:text-accent transition-colors duration-150"
                 >
                   {link.name}
                 </motion.a>

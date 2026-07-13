@@ -84,24 +84,23 @@ export default function Work() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Simula la llamada asíncrona a Supabase para cargar los proyectos
     const timer = setTimeout(() => {
       setProjects(MOCK_PROJECTS.filter((p) => p.published).sort((a, b) => a.order - b.order));
       setIsLoading(false);
-    }, 1000);
+    }, 800);
 
     return () => clearTimeout(timer);
   }, []);
 
   return (
-    <section id="work" className="py-24 bg-[#030712] relative overflow-hidden">
+    <section id="work" className="py-24 bg-[#030712] dark:bg-[#030712] text-[#040813] dark:text-white relative overflow-hidden transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         {/* Título de Sección */}
         <div className="mb-16">
-          <h2 className="font-space font-extrabold text-[clamp(2.5rem,5vw,4.5rem)] leading-none text-white tracking-tight">
-            PROYECTOS<span className="text-accent">.</span>
+          <h2 className="font-space font-extrabold text-[clamp(2.5rem,5vw,4.5rem)] leading-none text-[#040813] dark:text-white tracking-tight">
+            PROYECTOS RECIENTES<span className="text-accent">.</span>
           </h2>
-          <p className="font-inter text-sm text-white/50 mt-4 max-w-md">
+          <p className="font-inter text-sm text-[#040813]/60 dark:text-white/50 mt-4 max-w-md">
             Selección de trabajos recientes en desarrollo de software, diseño de interfaces y branding.
           </p>
         </div>
@@ -111,14 +110,14 @@ export default function Work() {
           /* Skeleton Loader */
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Featured Skeleton (Double width) */}
-            <div className="md:col-span-2 glass-panel h-[350px] animate-pulse bg-white/[0.02] border-white/5" />
+            <div className="md:col-span-2 glass-panel h-[350px] animate-pulse" />
             {/* Standard Card Skeletons */}
-            <div className="glass-panel h-[400px] animate-pulse bg-white/[0.02] border-white/5" />
-            <div className="glass-panel h-[400px] animate-pulse bg-white/[0.02] border-white/5" />
+            <div className="glass-panel h-[400px] animate-pulse" />
+            <div className="glass-panel h-[400px] animate-pulse" />
           </div>
         ) : projects.length === 0 ? (
           <div className="text-center py-20 glass-panel">
-            <p className="font-space text-white/40 tracking-wider">
+            <p className="font-space text-[#040813]/40 dark:text-white/40 tracking-wider">
               PRÓXIMAMENTE
             </p>
           </div>

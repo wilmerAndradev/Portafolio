@@ -31,14 +31,14 @@ const PROCESS_STEPS = [
 
 export default function Process() {
   return (
-    <section id="process" className="py-24 bg-[#030712] relative overflow-hidden">
+    <section id="process" className="py-24 bg-white dark:bg-[#030712] text-[#040813] dark:text-white relative overflow-hidden transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         {/* Título de Sección */}
         <div className="mb-20">
-          <h2 className="font-space font-extrabold text-[clamp(2.5rem,5vw,5rem)] leading-none text-white tracking-tight">
+          <h2 className="font-space font-extrabold text-[clamp(2.5rem,5vw,5rem)] leading-none text-[#040813] dark:text-white tracking-tight">
             CÓMO TRABAJO<span className="text-accent">.</span>
           </h2>
-          <p className="font-inter text-sm text-white/50 mt-4 max-w-md">
+          <p className="font-inter text-sm text-[#040813]/60 dark:text-white/50 mt-4 max-w-md">
             Mi metodología para transformar ideas complejas en productos digitales de alto impacto.
           </p>
         </div>
@@ -68,8 +68,12 @@ export default function Process() {
                 {/* Número */}
                 <motion.span
                   variants={{
-                    inactive: { color: "rgba(0, 82, 255, 0.2)" },
-                    active: { color: "#0052FF" },
+                    inactive: {
+                      color: "rgba(0, 82, 255, 0.15)",
+                    },
+                    active: {
+                      color: "#0052FF",
+                    },
                   }}
                   className="font-space font-extrabold text-5xl leading-none transition-colors duration-400 select-none"
                 >
@@ -79,24 +83,33 @@ export default function Process() {
                 {/* Título */}
                 <motion.h3
                   variants={{
-                    inactive: { color: "rgba(255, 255, 255, 0.3)" },
-                    active: { color: "rgba(255, 255, 255, 0.95)" },
+                    inactive: {
+                      color: "rgba(4, 8, 19, 0.3)",
+                    },
+                    active: {
+                      color: "rgba(4, 8, 19, 0.95)",
+                    },
                   }}
-                  className="font-space font-bold text-xl transition-colors duration-400 tracking-wide"
+                  className="font-space font-bold text-xl transition-colors duration-400 tracking-wide dark:group-[.active]:text-white/95"
+                  // Para manejar dinámicamente el color en Tailwind según la clase dark, lo mejor es usar clases CSS directas que dependan de dark en la variante
                 >
-                  {step.title}
+                  <span className="dark:hidden text-[#040813]/40 group-[.active]:text-[#040813]/95">
+                    {step.title}
+                  </span>
+                  <span className="hidden dark:inline text-white/30 group-[.active]:text-white/95">
+                    {step.title}
+                  </span>
                 </motion.h3>
 
                 {/* Descripción */}
-                <motion.p
-                  variants={{
-                    inactive: { color: "rgba(255, 255, 255, 0.3)" },
-                    active: { color: "rgba(255, 255, 255, 0.8)" },
-                  }}
-                  className="font-inter text-base transition-colors duration-400 leading-relaxed max-w-xl"
-                >
-                  {step.description}
-                </motion.p>
+                <div className="font-inter text-base leading-relaxed max-w-xl">
+                  <p className="dark:hidden text-[#040813]/40 group-[.active]:text-[#040813]/80 transition-colors duration-400">
+                    {step.description}
+                  </p>
+                  <p className="hidden dark:block text-white/30 group-[.active]:text-white/80 transition-colors duration-400">
+                    {step.description}
+                  </p>
+                </div>
               </div>
             </motion.div>
           ))}
