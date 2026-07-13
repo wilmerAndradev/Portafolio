@@ -8,9 +8,22 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        space: ["var(--font-space)", "sans-serif"],
+        inter: ["var(--font-inter)", "sans-serif"],
+      },
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        background: "#030712",
+        accent: {
+          DEFAULT: "#0052FF",
+          glow: "rgba(0, 82, 255, 0.12)",
+          hover: "rgba(0, 82, 255, 0.6)",
+        },
+        glass: {
+          bg: "rgba(255, 255, 255, 0.04)",
+          border: "rgba(255, 255, 255, 0.08)",
+          "border-accent": "rgba(0, 82, 255, 0.4)",
+        }
       },
     },
   },
