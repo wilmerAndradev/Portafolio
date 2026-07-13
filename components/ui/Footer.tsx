@@ -11,20 +11,46 @@ export default function Footer() {
     }
   };
 
+  const handleScrollToContact = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    const target = document.querySelector("#contact");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <footer className="border-t border-[#040813]/5 dark:border-white/5 bg-[#030712] dark:bg-[#030712] text-[#040813] dark:text-white pt-16 pb-8 transition-colors duration-300">
+    <footer className="bg-white dark:bg-[#030712] text-[#040813] dark:text-white pt-20 pb-8 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-6">
         {/* Top Section */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16">
           {/* CTA / Contact Info */}
           <div className="md:col-span-6 space-y-6">
-            <h3 className="font-space font-bold text-2xl md:text-3xl text-white">
+            <h3 className="font-space font-bold text-2xl md:text-3xl text-[#040813] dark:text-white">
               ¿Listos para trabajar juntos?
             </h3>
-            <p className="font-inter text-sm text-white/60 max-w-sm">
+            <p className="font-inter text-sm text-[#040813]/70 dark:text-white/60 max-w-sm">
               Construyamos algo extraordinario. Ponte en contacto para discutir tu próximo proyecto creativo o de desarrollo.
             </p>
-            <div className="space-y-3 font-inter text-sm text-white/80">
+
+            {/* CTA Buttons Row */}
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <button
+                onClick={handleScrollToContact}
+                className="bg-accent hover:bg-accent/90 text-white shadow-lg hover:shadow-accent/20 px-5 py-2.5 text-xs font-space tracking-wide transition-all duration-300 rounded-xl cursor-pointer active:scale-97"
+              >
+                Trabajemos Juntos
+              </button>
+              <a
+                href="/cv/Wilmer_Andrade_CV.pdf"
+                download="Wilmer_Andrade_CV.pdf"
+                className="border border-[#040813]/20 dark:border-white/20 hover:border-accent dark:hover:border-accent text-[#040813] dark:text-white bg-[#040813]/5 dark:bg-white/5 hover:bg-[#040813]/10 dark:hover:bg-white/10 px-5 py-2.5 text-xs font-space tracking-wide transition-all duration-300 rounded-xl active:scale-97"
+              >
+                Descargar CV
+              </a>
+            </div>
+
+            <div className="space-y-3 font-inter text-sm text-[#040813]/80 dark:text-white/80 pt-4">
               <div className="flex flex-col">
                 <span className="font-space text-[10px] tracking-wider text-accent uppercase mb-1">
                   Correo electrónico
@@ -37,8 +63,8 @@ export default function Footer() {
                 <span className="font-space text-[10px] tracking-wider text-accent uppercase mb-1">
                   Contacto directo
                 </span>
-                <a href="tel:+56900000000" className="hover:text-accent transition-colors duration-200 w-fit">
-                  +56 9 9999 9999
+                <a href="tel:+56973790009" className="hover:text-accent transition-colors duration-200 w-fit">
+                  +56 9 7379 0009
                 </a>
               </div>
             </div>
@@ -46,10 +72,10 @@ export default function Footer() {
 
           {/* Site Navigation links */}
           <div className="md:col-span-3 space-y-4">
-            <h4 className="font-space font-bold text-[10px] tracking-wider text-white/40 uppercase">
+            <h4 className="font-space font-bold text-[10px] tracking-wider text-[#040813]/40 dark:text-white/40 uppercase">
               Navegación
             </h4>
-            <div className="flex flex-col gap-3 font-inter text-sm text-white/70">
+            <div className="flex flex-col gap-3 font-inter text-sm text-[#040813]/70 dark:text-white/70">
               <a href="#work" onClick={(e) => handleLinkClick(e, "#work")} className="hover:text-accent transition-colors duration-200">
                 Proyectos
               </a>
@@ -70,10 +96,10 @@ export default function Footer() {
 
           {/* Social Links */}
           <div className="md:col-span-3 space-y-4">
-            <h4 className="font-space font-bold text-[10px] tracking-wider text-white/40 uppercase">
+            <h4 className="font-space font-bold text-[10px] tracking-wider text-[#040813]/40 dark:text-white/40 uppercase">
               Redes Profesionales
             </h4>
-            <div className="flex flex-col gap-3 font-inter text-sm text-white/70">
+            <div className="flex flex-col gap-3 font-inter text-sm text-[#040813]/70 dark:text-white/70">
               <a
                 href="https://github.com/wilmerAndradev"
                 target="_blank"
@@ -95,7 +121,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Section */}
-        <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-white/30">
+        <div className="border-t border-[#040813]/5 dark:border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[#040813]/40 dark:text-white/30">
           <p className="font-space text-xs tracking-wider">
             wilmerandrade.dev — {currentYear}
           </p>

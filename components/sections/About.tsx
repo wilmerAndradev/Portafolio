@@ -5,10 +5,10 @@ import Image from "next/image";
 
 export default function About() {
   return (
-    <section id="about" className="py-24 relative overflow-hidden bg-white dark:bg-[#030712] text-[#040813] dark:text-white transition-colors duration-300">
+    <section id="about" className="py-24 relative overflow-hidden bg-slate-50 dark:bg-[#0b0f19] text-[#040813] dark:text-white transition-colors duration-300">
       {/* Background Glow */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        <div className="absolute bottom-0 left-0 w-[40%] h-[50%] glow-radial opacity-20 dark:opacity-40 rotate-180" />
+        <div className="absolute bottom-0 left-0 w-[40%] h-[50%] glow-radial opacity-10 dark:opacity-30 rotate-180" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -22,7 +22,7 @@ export default function About() {
             className="lg:col-span-5 w-full flex justify-center"
           >
             <div
-              className="relative w-full max-w-sm aspect-[4/5] rounded-xl overflow-hidden glass-panel p-2 border-[#040813]/10 dark:border-white/10"
+              className="relative w-full max-w-sm aspect-[2/3] rounded-xl overflow-hidden glass-panel p-2 border-[#040813]/10 dark:border-white/10"
               style={{
                 boxShadow: "0 0 80px rgba(0, 82, 255, 0.04)",
               }}
@@ -48,7 +48,7 @@ export default function About() {
                 </div>
 
                 <Image
-                  src="/images/wilmer.jpg"
+                  src="/images/yo/wilmer.png"
                   alt="Wilmer Andrade"
                   fill
                   className="object-cover object-top opacity-85 hover:scale-102 transition-transform duration-500 z-10"

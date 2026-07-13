@@ -16,13 +16,13 @@ export default function ProjectCard({ project, isFeatured = false }: ProjectCard
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.5 }}
-      className={`glass-panel overflow-hidden flex flex-col group hover:border-accent/50 dark:hover:border-accent/50 hover:shadow-[0_0_60px_rgba(0,82,255,0.06)] dark:hover:shadow-[0_0_60px_rgba(0,82,255,0.12),0_20px_40px_rgba(0,0,0,0.4)] hover:-translate-y-1 ${
+      className={`glass-panel overflow-hidden flex flex-col group hover:border-accent/50 dark:hover:border-accent/50 hover:shadow-[0_0_60px_rgba(0,82,255,0.06)] dark:hover:shadow-[0_0_60px_rgba(0,82,255,0.12),0_20px_40px_rgba(0,0,0,0.4)] hover:-translate-y-1.5 active:scale-[0.99] transition-all duration-300 ${
         isFeatured ? "lg:flex-row lg:col-span-2" : "flex-col"
       }`}
     >
       {/* Imagen / Visual Fallback */}
       <div
-        className={`relative aspect-[16/9] w-full overflow-hidden bg-[#040813]/5 dark:bg-white/5 border-b border-[#040813]/5 dark:border-white/5 ${
+        className={`relative aspect-[16/7] w-full overflow-hidden bg-[#040813]/5 dark:bg-white/5 border-b border-[#040813]/5 dark:border-white/5 ${
           isFeatured ? "lg:w-1/2 lg:aspect-auto lg:border-b-0 lg:border-r" : ""
         }`}
       >
@@ -51,8 +51,8 @@ export default function ProjectCard({ project, isFeatured = false }: ProjectCard
       </div>
 
       {/* Contenido */}
-      <div className={`p-6 flex flex-col justify-between flex-grow ${isFeatured ? "lg:w-1/2" : ""}`}>
-        <div className="space-y-4">
+      <div className={`p-4 flex flex-col justify-between flex-grow ${isFeatured ? "lg:w-1/2" : ""}`}>
+        <div className="space-y-2">
           <div>
             <span className="font-space text-[10px] tracking-[0.15em] font-medium text-[#040813]/50 dark:text-white/50 uppercase">
               {project.category}
@@ -81,19 +81,19 @@ export default function ProjectCard({ project, isFeatured = false }: ProjectCard
 
         {/* Action Link */}
         {project.link ? (
-          <div className="flex justify-end pt-6">
+          <div className="flex justify-end pt-3">
             <a
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-space text-xs font-medium text-[#040813]/80 dark:text-white/85 group-hover:text-accent hover:underline underline-offset-4 flex items-center gap-1 transition-colors duration-200"
+              className="font-space text-xs font-medium text-[#040813]/80 dark:text-white/85 group-hover:text-accent hover:underline underline-offset-4 flex items-center gap-1 transition-colors duration-200 min-h-[44px] px-2"
             >
               Ver proyecto <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
             </a>
           </div>
         ) : (
-          <div className="flex justify-end pt-6">
-            <span className="font-space text-xs font-medium text-[#040813]/30 dark:text-white/30 cursor-not-allowed">
+          <div className="flex justify-end pt-3">
+            <span className="font-space text-xs font-medium text-[#040813]/30 dark:text-white/30 cursor-not-allowed min-h-[44px] flex items-center px-2">
               Dossier Interno
             </span>
           </div>

@@ -7,8 +7,17 @@ import { useTheme } from "@/components/ui/ThemeContext";
 export default function NavBar() {
   const [scrolled, setScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("hero");
   const { theme, toggleTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+
+  const navLinks = [
+    { name: "Sobre mí", href: "#about" },
+    { name: "Proyectos", href: "#work" },
+    { name: "Stack", href: "#stack" },
+    { name: "Servicios", href: "#services" },
+    { name: "Contacto", href: "#contact" },
+  ];
 
   useEffect(() => {
     setMounted(true);
@@ -21,17 +30,37 @@ export default function NavBar() {
     };
 
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
-  const navLinks = [
-    { name: "Proyectos", href: "#work" },
-    { name: "Servicios", href: "#services" },
-    { name: "Stack", href: "#stack" },
-    { name: "Proceso", href: "#process" },
-    { name: "Sobre mí", href: "#about" },
-    { name: "Contacto", href: "#contact" },
-  ];
+    // Scroll Spy / Intersection Observer
+    const sections = ["hero", "about", "work", "stack", "services", "contact"];
+    const observers = sections.map((sectionId) => {
+      const el = document.getElementById(sectionId);
+      if (!el) return null;
+
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setActiveSection(sectionId);
+          }
+        },
+        {
+          rootMargin: "-25% 0px -55% 0px", // Detecta cuando la sección ocupa la parte central
+        }
+      );
+
+      observer.observe(el);
+      return { observer, el };
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      observers.forEach((obs) => {
+        if (obs) {
+          obs.observer.unobserve(obs.el);
+        }
+      });
+    };
+  }, []);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -63,23 +92,37 @@ export default function NavBar() {
         {/* Desktop Navigation & Actions */}
         <div className="hidden md:flex items-center gap-8">
           <div className="flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => handleLinkClick(e, link.href)}
-                className="font-space text-sm tracking-wide text-[#040813]/70 dark:text-white/70 hover:text-accent dark:hover:text-accent transition-colors duration-150 relative py-1"
-              >
-                {link.name}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href.substring(1);
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(e) => handleLinkClick(e, link.href)}
+                  className={`font-space text-sm tracking-wide transition-all duration-200 relative py-1 ${
+                    isActive
+                      ? "text-accent dark:text-accent font-bold"
+                      : "text-[#040813]/70 dark:text-white/70 hover:text-accent dark:hover:text-accent"
+                  }`}
+                >
+                  {link.name}
+                  {isActive && (
+                    <motion.div
+                      layoutId="activeIndicator"
+                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                </a>
+              );
+            })}
           </div>
 
           {/* Theme Toggle Button */}
           {mounted && (
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-lg bg-[#040813]/5 dark:bg-white/5 border border-[#040813]/10 dark:border-white/10 hover:border-accent dark:hover:border-accent transition-all duration-300 group flex items-center justify-center text-[#040813] dark:text-white"
+              className="p-2 rounded-lg bg-[#040813]/5 dark:bg-white/5 border border-[#040813]/10 dark:border-white/10 hover:border-accent dark:hover:border-accent transition-all duration-300 group flex items-center justify-center text-[#040813] dark:text-white cursor-pointer"
               aria-label="Alternar tema"
             >
               {theme === "light" ? (
@@ -194,20 +237,25 @@ export default function NavBar() {
             className="fixed inset-0 bg-white dark:bg-[#030712] z-40 flex flex-col justify-center items-center md:hidden"
           >
             <div className="flex flex-col items-center gap-8">
-              {navLinks.map((link, idx) => (
-                <motion.a
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 20 }}
-                  transition={{ delay: idx * 0.05 }}
-                  key={link.name}
-                  href={link.href}
-                  onClick={(e) => handleLinkClick(e, link.href)}
-                  className="font-space text-3xl font-bold tracking-wide text-[#040813] dark:text-white hover:text-accent dark:hover:text-accent transition-colors duration-150"
-                >
-                  {link.name}
-                </motion.a>
-              ))}
+              {navLinks.map((link, idx) => {
+                const isActive = activeSection === link.href.substring(1);
+                return (
+                  <motion.a
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 20 }}
+                    transition={{ delay: idx * 0.05 }}
+                    key={link.name}
+                    href={link.href}
+                    onClick={(e) => handleLinkClick(e, link.href)}
+                    className={`font-space text-3xl font-bold tracking-wide transition-colors duration-150 ${
+                      isActive ? "text-accent" : "text-[#040813] dark:text-white hover:text-accent dark:hover:text-accent"
+                    }`}
+                  >
+                    {link.name}
+                  </motion.a>
+                );
+              })}
             </div>
           </motion.div>
         )}
