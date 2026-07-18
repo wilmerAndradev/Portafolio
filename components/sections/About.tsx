@@ -22,39 +22,68 @@ export default function About() {
             className="lg:col-span-5 w-full flex justify-center"
           >
             <div
-              className="relative w-full max-w-sm aspect-[2/3] rounded-xl overflow-hidden glass-panel p-2 border-[#040813]/10 dark:border-white/10"
+              className="relative w-full max-w-sm rounded-3xl border border-slate-200/60 dark:border-white/10 bg-white/40 dark:bg-[#070b19]/40 backdrop-blur-[16px] overflow-hidden flex flex-col p-6 shadow-[inset_0_1px_2px_rgba(255,255,255,0.5)] dark:shadow-[inset_0_1px_2px_rgba(255,255,255,0.08)] shadow-[0_15px_45px_rgba(0,0,0,0.03)] dark:shadow-[0_15px_45px_rgba(0,0,0,0.4)]"
               style={{
-                boxShadow: "0 0 80px rgba(0, 82, 255, 0.04)",
+                minHeight: "420px",
               }}
             >
-              {/* Inner glass wrap for double-glass depth effect */}
-              <div className="relative w-full h-full rounded-lg overflow-hidden">
-                {/* Fallback visual tecnológico si no hay foto */}
-                <div className="absolute inset-0 bg-[#070b19] flex items-center justify-center overflow-hidden z-0">
-                  <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:16px_16px]" />
-                  <svg
-                    className="w-16 h-16 text-white/5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={1}
-                      d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
-                    />
-                  </svg>
-                </div>
+              {/* Window Header Dots */}
+              <div className="flex items-center gap-2 mb-6 border-b border-[#040813]/5 dark:border-white/5 pb-4">
+                <span className="w-3 h-3 rounded-full bg-rose-500/80" />
+                <span className="w-3 h-3 rounded-full bg-amber-500/80" />
+                <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
+                <span className="ml-3 font-space text-[10px] tracking-wider text-[#040813]/40 dark:text-white/30 uppercase font-medium">
+                  wilmer.tsx
+                </span>
+              </div>
 
-                <Image
-                  src="/images/yo/wilmer.png"
-                  alt="Wilmer Andrade"
-                  fill
-                  className="object-cover object-top opacity-85 hover:scale-102 transition-transform duration-500 z-10"
-                  sizes="(max-width: 768px) 100vw, 400px"
-                  unoptimized
-                />
+              {/* Code Snippet Area */}
+              <div className="flex-1 font-space text-xs space-y-4">
+                <div className="space-y-1.5 leading-relaxed text-[#040813]/80 dark:text-slate-300">
+                  <p>
+                    <span className="text-purple-600 dark:text-purple-400 font-bold">const</span>{" "}
+                    <span className="text-blue-600 dark:text-blue-400">wilmer</span> = &#123;
+                  </p>
+                  <p className="pl-4">
+                    role: <span className="text-emerald-600 dark:text-emerald-400">"Diseñador & Dev"</span>,
+                  </p>
+                  <p className="pl-4">
+                    skills: [
+                    <span className="text-emerald-600 dark:text-emerald-400">"UI/UX"</span>,{" "}
+                    <span className="text-emerald-600 dark:text-emerald-400">"Frontend"</span>,{" "}
+                    <span className="text-emerald-600 dark:text-emerald-400">"IA"</span>],
+                  </p>
+                  <p className="pl-4">
+                    location: <span className="text-emerald-600 dark:text-emerald-400">"Santiago, CL"</span>,
+                  </p>
+                  <p className="pl-4">
+                    motto: <span className="text-amber-600 dark:text-amber-500 italic">"Diseño con criterio, código con rigor"</span>
+                  </p>
+                  <p>&#125;;</p>
+                </div>
+              </div>
+
+              {/* Simulated Interactive Git Graph */}
+              <div className="border-t border-[#040813]/5 dark:border-white/5 pt-6 mt-6">
+                <div className="flex items-center justify-between mb-3 text-[10px] font-space tracking-wide text-[#040813]/40 dark:text-white/30">
+                  <span>CONTRIBUCIONES RECIENTES</span>
+                  <span className="text-accent font-semibold">1,400+ commits</span>
+                </div>
+                <div className="grid grid-cols-12 gap-1.5">
+                  {/* Generate 24 small activity squares */}
+                  {Array.from({ length: 24 }).map((_, i) => {
+                    // Random activity levels
+                    const opacities = ["opacity-10", "opacity-30", "opacity-60", "opacity-100"];
+                    const opacityClass = opacities[i % 4];
+                    const activeColor = i % 2 === 0 ? "bg-accent" : "bg-emerald-500 dark:bg-emerald-400";
+                    return (
+                      <div
+                        key={i}
+                        className={`w-full aspect-square rounded-sm ${activeColor} ${opacityClass} transition-all duration-300 hover:scale-125 hover:shadow-[0_0_8px_rgba(0,82,255,0.4)] cursor-pointer`}
+                      />
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </motion.div>

@@ -195,7 +195,7 @@ export default function Contact() {
                 </a>
                 <span className="w-1 h-1 bg-[#040813]/20 dark:bg-white/20 rounded-full" />
                 <a
-                  href="https://linkedin.com/in/wilmerandrade"
+                  href="https://www.linkedin.com/in/wilmerandradev/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-accent dark:hover:text-accent transition-colors duration-200 hover:underline underline-offset-4 min-h-[44px] flex items-center"

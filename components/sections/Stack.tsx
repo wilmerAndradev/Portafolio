@@ -18,7 +18,7 @@ const SKILLS: Skill[] = [
     category: "Diseño",
     description: "Diseño vectorial, creación de identidades de marca y assets gráficos publicitarios de alta gama.",
     projectsInfo: "Aplicado en Campaña Silk #1 y Campaña Silk #2.",
-    slug: "illustrator",
+    slug: "Illustrator",
     svg: (
       <svg className="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.87 14.23h-1.5l3.24-8.73h1.59l3.25 8.73h-1.53l-.84-2.43H11l-.87 2.43zm1.18-3.66h2.24l-1.09-3.15h-.05l-1.1 3.15z"/>
@@ -30,7 +30,7 @@ const SKILLS: Skill[] = [
     category: "Diseño",
     description: "Retoque de imágenes de nivel profesional, creación de composiciones visuales complejas y mockups interactivos.",
     projectsInfo: "Aplicado en Campaña Silk #1 y Campaña Silk #2.",
-    slug: "photoshop",
+    slug: "Photoshop",
     svg: (
       <svg className="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-3.23 6.13h3.5c1.8 0 2.8 1 2.8 2.5s-1 2.5-2.8 2.5H10.5v3.1h-1.73V8.13zm1.73 3.39h1.65c.78 0 1.2-.38 1.2-1.07s-.42-1.06-1.2-1.06H10.5v2.13z"/>
@@ -93,7 +93,7 @@ const SKILLS: Skill[] = [
     category: "Desarrollo",
     description: "Superset de JavaScript que añade tipado estricto estático, garantizando la robustez y escalabilidad en plataformas complejas.",
     projectsInfo: "Aplicado en RetroPaint Studio y PriceScout Chile.",
-    slug: "typescript",
+    slug: "Typescript",
     svg: (
       <svg className="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm2.25 14.43c-.88 0-1.66-.46-2.11-1.15l1.32-.77c.21.36.48.56.79.56.34 0 .58-.17.58-.47 0-.32-.27-.45-.88-.71-1.01-.43-1.66-.88-1.66-1.92 0-1 .76-1.74 1.84-1.74.83 0 1.49.38 1.89.98l-1.25.75c-.21-.29-.41-.42-.64-.42-.3 0-.49.16-.49.4 0 .28.2.39.77.63.99.42 1.77.89 1.77 1.95.01 1.09-.76 1.9-2.03 1.9zm-4.75 0h-1.67v-5.27h-1.8v-1.42h5.27v1.42h-1.8v5.27z"/>
@@ -105,7 +105,7 @@ const SKILLS: Skill[] = [
     category: "Desarrollo",
     description: "Diseño y maquetación de interfaces responsivas y adaptables a alta velocidad utilizando clases utilitarias eficientes.",
     projectsInfo: "Aplicado en PriceScout Chile y FuTek Studio.",
-    slug: "tailwindcss",
+    slug: "tailwind",
     svg: (
       <svg className="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C7.666 17.818 9.027 19 12.001 19c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z"/>
@@ -187,6 +187,35 @@ export default function Stack() {
 
   return (
     <section id="stack" className="py-24 bg-slate-50 dark:bg-[#0b0f19] text-[#040813] dark:text-white relative overflow-hidden transition-colors duration-300">
+      {/* Abstract Creative Gradient Mesh Background & Organic Blobs (Makes backdrop-blur stand out organically) */}
+      <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
+        {/* Layer 1: Ambient Mesh Gradients */}
+        <div 
+          className="absolute inset-0 opacity-40 dark:opacity-65 transition-opacity duration-300"
+          style={{
+            backgroundImage: `
+              radial-gradient(circle at 20% 30%, rgba(0, 82, 255, 0.16) 0%, transparent 45%),
+              radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.12) 0%, transparent 40%),
+              radial-gradient(circle at 45% 75%, rgba(6, 182, 212, 0.15) 0%, transparent 50%),
+              radial-gradient(circle at 90% 70%, rgba(236, 72, 153, 0.08) 0%, transparent 40%)
+            `
+          }}
+        />
+
+        {/* Layer 2: Moving / Pulsing Organic Glow Blobs (Non-circle fluid shapes) */}
+        <div 
+          className="absolute top-[10%] left-[15%] w-[420px] h-[380px] rounded-[40%_60%_70%_30%_/_40%_50%_60%_50%] bg-blue-500/8 dark:bg-blue-500/12 blur-[90px] animate-pulse" 
+        />
+        <div 
+          className="absolute bottom-[10%] right-[10%] w-[380px] h-[350px] rounded-[60%_40%_50%_70%_/_50%_60%_40%_60%] bg-purple-500/6 dark:bg-purple-500/10 blur-[80px] animate-pulse" 
+          style={{ animationDelay: "2s" }}
+        />
+        <div 
+          className="absolute top-[40%] right-[30%] w-[280px] h-[300px] rounded-[50%_50%_30%_70%_/_50%_40%_60%_50%] bg-cyan-500/6 dark:bg-cyan-500/8 blur-[70px] animate-pulse" 
+          style={{ animationDelay: "4s" }}
+        />
+      </div>
+
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         {/* Título de Sección */}
         <div className="mb-16">
@@ -207,17 +236,17 @@ export default function Stack() {
                 key={skill.name}
                 onMouseEnter={() => setActiveSkill(skill)}
                 onClick={() => setActiveSkill(skill)}
-                className={`glass-panel p-3 flex flex-col items-center justify-center aspect-square gap-2.5 hover:border-accent/40 hover:bg-accent/5 transition-all duration-300 group border-[#040813]/10 dark:border-white/10 active:scale-95 cursor-pointer ${
+                className={`p-3 flex flex-col items-center justify-center aspect-square gap-2.5 rounded-2xl border transition-all duration-300 group active:scale-95 cursor-pointer backdrop-blur-[12px] ${
                   activeSkill.name === skill.name
-                    ? "border-accent/60 bg-accent/5 text-accent shadow-[0_0_30px_rgba(0,82,255,0.06)]"
-                    : "text-[#040813]/40 dark:text-white/30"
+                    ? "border-accent bg-accent/[0.08] dark:bg-accent/[0.12] text-accent shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)] shadow-[0_8px_30px_rgba(0,82,255,0.08)]"
+                    : "bg-white/35 dark:bg-[#030712]/15 border-slate-200/40 dark:border-white/5 text-[#040813]/50 dark:text-white/40 hover:bg-white/60 dark:hover:bg-[#030712]/30 hover:border-accent/30 dark:hover:border-accent/30 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.04)] shadow-[0_4px_20px_rgba(0,0,0,0.02)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.2)]"
                 }`}
               >
                 <SkillLogoImage skill={skill} className="w-[58%] h-[58%] text-current transition-transform duration-300 group-hover:scale-110" />
                 <span
                   className={`font-inter text-[10.5px] font-normal tracking-wider uppercase text-center transition-all duration-300 leading-none ${
                     activeSkill.name === skill.name
-                      ? "opacity-100 text-accent"
+                      ? "opacity-100 text-accent font-semibold"
                       : "opacity-60 group-hover:opacity-100 text-[#040813] dark:text-white"
                   }`}
                 >
@@ -236,7 +265,7 @@ export default function Stack() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.3 }}
-                className="glass-panel p-8 min-h-[300px] flex flex-col justify-between border-accent/20 bg-accent/[0.01] border-[#040813]/10 dark:border-white/10"
+                className="p-8 min-h-[300px] flex flex-col justify-between rounded-3xl border border-slate-200/50 dark:border-white/10 bg-white/40 dark:bg-[#030712]/25 backdrop-blur-[16px] shadow-[inset_0_1px_2px_rgba(255,255,255,0.5)] dark:shadow-[inset_0_1px_2px_rgba(255,255,255,0.08)] shadow-[0_15px_40px_rgba(0,0,0,0.04)] dark:shadow-[0_15px_40px_rgba(0,0,0,0.3)]"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">

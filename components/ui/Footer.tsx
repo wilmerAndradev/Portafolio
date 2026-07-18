@@ -109,7 +109,7 @@ export default function Footer() {
                 GitHub
               </a>
               <a
-                href="https://linkedin.com/in/wilmerandrade"
+                href="https://www.linkedin.com/in/wilmerandradev/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-accent transition-colors duration-200"
